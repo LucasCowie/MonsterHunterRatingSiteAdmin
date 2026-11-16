@@ -1,0 +1,4 @@
+@MonsterHunterRatingSiteApi_HostAddress = https://localhost:7267
+
+GET {{MonsterHunterRatingSiteApi_HostAddress}}/api/games
+Accept: application/json

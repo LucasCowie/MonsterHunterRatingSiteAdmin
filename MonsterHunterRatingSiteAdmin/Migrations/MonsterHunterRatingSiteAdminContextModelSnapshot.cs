@@ -139,6 +139,38 @@ namespace MonsterHunterRatingSiteAdmin.Migrations
                     b.ToTable("ReviewGame");
                 });
 
+            modelBuilder.Entity("MonsterHunterRatingSiteAdmin.Models.UserSnapshot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Auth0UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<DateTime>("LastLoginDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Auth0UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserSnapshot");
+                });
+
             modelBuilder.Entity("MonsterHunterRatingSiteAdmin.Models.Game", b =>
                 {
                     b.HasOne("MonsterHunterRatingSiteAdmin.Models.GameConsole", "GameConsole")

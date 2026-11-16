@@ -2,7 +2,9 @@ using Auth0.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using MonsterHunterRatingSiteAdmin.Models;
 using MonsterHunterRatingSiteAdmin.Services;
+using System.Security.Claims;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("MonsterHunterRatingSiteAdminContext") ?? throw new InvalidOperationException("Connection string 'MonsterHunterRatingSiteAdminContext' not found.");
 
@@ -13,8 +15,30 @@ builder.Services.AddAuth0WebAppAuthentication(options =>
 {
     options.Domain = builder.Configuration["Auth0:Domain"] ?? throw new InvalidOperationException("Auth0:Domain not found.");
     options.ClientId = builder.Configuration["Auth0:ClientId"] ?? throw new InvalidOperationException("Auth0:ClientId not found.");
-    // Optional for login only; set it in user secrets to use the authorization code flow
     options.ClientSecret = builder.Configuration["Auth0:ClientSecret"];
+    // "email" is not in the SDK's default scope; without it the email claim is missing
+    options.Scope = "openid profile email";
+    options.OpenIdConnectEvents = new OpenIdConnectEvents
+    {
+        // Runs once per successful login: add or refresh the user's snapshot row
+        OnTokenValidated = async ctx =>
+        {
+            var user = ctx.Principal!;
+            var userId = user.GetUserId();
+            var db = ctx.HttpContext.RequestServices.GetRequiredService<MonsterHunterRatingSiteAdminContext>();
+
+            var snapshot = await db.UserSnapshot.SingleOrDefaultAsync(u => u.Auth0UserId == userId);
+            if (snapshot == null)
+            {
+                snapshot = new UserSnapshot { Auth0UserId = userId };
+                db.UserSnapshot.Add(snapshot);
+            }
+            snapshot.Name = user.Identity?.Name;
+            snapshot.Email = user.FindFirstValue(ClaimTypes.Email) ?? user.FindFirstValue("email");
+            snapshot.LastLoginDate = DateTime.Now;
+            await db.SaveChangesAsync();
+        }
+    };
 });
 
 // Roles arrive in a namespaced ID token claim added by an Auth0 Post-Login Action
