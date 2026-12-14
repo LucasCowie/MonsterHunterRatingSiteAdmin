@@ -49,6 +49,21 @@ MonsterHunterRatingSiteAdmin/
 └── Program.cs        # App startup & middleware pipeline
 ```
 
+## Public API (`MonsterHunterRatingSiteApi`)
+
+An ASP.NET Core Web API (controllers + Dapper) that reads the same database the admin app maintains.
+
+| Endpoint | Returns |
+|----------|---------|
+| `GET /api/games` | All games with generation and console names |
+| `GET /api/games/{id}` | One game plus its **published** reviews, each with the critic's name (from `UserSnapshot`); `404` if the id doesn't exist |
+
+Run it with `dotnet run` from `MonsterHunterRatingSiteApi/` (https://localhost:7267). Set the connection string first:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:MonsterHunterRatingSiteAdminContext" "<your SQL Server connection string>"
+```
+
 ## Roadmap
 - [ ] Data structure for the monsters
 - [ ] Images for each monster

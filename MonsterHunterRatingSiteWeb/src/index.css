@@ -1,0 +1,161 @@
+:root {
+  --mh-bg: #14120f;
+  --mh-surface: #1f1c18;
+  --mh-amber: #e8a33d;
+  --mh-ember: #c4472b;
+  --bs-body-bg: var(--mh-bg);
+  --bs-body-font-family: 'Inter', system-ui, sans-serif;
+  --bs-link-color-rgb: 232, 163, 61;
+}
+
+h1, h2, h3, .brand {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.site-header {
+  background: linear-gradient(180deg, #0c0b09, var(--mh-surface));
+  border-bottom: 2px solid var(--mh-amber);
+}
+
+.brand {
+  color: var(--mh-amber);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.site-header .nav-link {
+  color: #f1e6d4;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+  color: var(--mh-amber);
+}
+
+.hero {
+  padding: 3rem 2rem;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(196, 71, 43, 0.35), transparent 55%),
+    var(--mh-surface);
+  border: 1px solid #3a332a;
+}
+
+.hero h1 {
+  color: var(--mh-amber);
+  font-weight: 800;
+}
+
+.game-card {
+  background: var(--mh-surface);
+  border: 1px solid #3a332a;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--mh-amber);
+}
+
+.game-card .card-img-top {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.game-card .card-title {
+  color: #f1e6d4;
+}
+
+.back-link {
+  color: var(--mh-amber);
+}
+
+.site-footer {
+  background: #0c0b09;
+  border-top: 1px solid #3a332a;
+  color: #a89a85;
+}
+
+.detail-poster {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid #3a332a;
+}
+
+.score {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2.5rem;
+  color: var(--mh-amber);
+}
+
+.score span {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  color: #a89a85;
+}
+
+.detail-facts dt {
+  color: #a89a85;
+  font-weight: 600;
+}
+
+.review {
+  background: var(--mh-surface);
+  border: 1px solid #3a332a;
+}
+
+.stars {
+  color: var(--mh-amber);
+  letter-spacing: 0.1em;
+}
+
+/* Average critic score on the home page cards */
+.score-sm {
+  color: var(--mh-amber);
+  font-weight: 600;
+}
+
+.score-sm-detail {
+  color: #a89a85;
+  font-weight: 400;
+}
+
+/* Rating breakdown on the detail page */
+.breakdown {
+  max-width: 24rem;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.breakdown-label {
+  color: var(--mh-amber);
+  white-space: nowrap;
+}
+
+.breakdown-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #3a332a;
+  overflow: hidden;
+}
+
+.breakdown-fill {
+  height: 100%;
+  border-radius: 0.25rem;
+  background: var(--mh-amber);
+}
+
+.breakdown-count {
+  color: #a89a85;
+  text-align: right;
+}
