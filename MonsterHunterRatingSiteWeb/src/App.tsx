@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from 'react-router'
-import Home from './pages/Home.jsx'
-import GameDetail from './pages/GameDetail.jsx'
+import Home from './pages/Home'
+import GameDetail from './pages/GameDetail'
 
 export default function App() {
   return (

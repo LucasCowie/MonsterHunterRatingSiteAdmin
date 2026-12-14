@@ -11,6 +11,9 @@ public class GameDto
     public DateTime ReleaseDate { get; set; }
     public string Generation { get; set; } = string.Empty;
     public string GameConsole { get; set; } = string.Empty;
+    // Average of the published reviews' ratings (0-5); null when the game has none
+    public double? AverageRating { get; set; }
+    public int ReviewCount { get; set; }
 }
 
 public class GameDetailDto : GameDto

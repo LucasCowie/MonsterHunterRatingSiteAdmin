@@ -13,9 +13,14 @@ public class GamesController(IConfiguration config) : ControllerBase
     private readonly string _connectionString = config.GetConnectionString("MonsterHunterRatingSiteAdminContext")
         ?? throw new InvalidOperationException("Connection string 'MonsterHunterRatingSiteAdminContext' not found.");
 
+    // AverageRating and ReviewCount only count published reviews; AverageRating is NULL when there are none
     private const string GameSelect = """
         SELECT g.Id, g.Title, g.Description, g.GameIcon, g.NumMonster, g.ReleaseDate,
-               gen.Name AS Generation, c.Name AS GameConsole
+               gen.Name AS Generation, c.Name AS GameConsole,
+               (SELECT AVG(CAST(r.Rating AS float)) FROM ReviewGame r
+                WHERE r.GameId = g.Id AND r.IsPublished = 1) AS AverageRating,
+               (SELECT COUNT(*) FROM ReviewGame r
+                WHERE r.GameId = g.Id AND r.IsPublished = 1) AS ReviewCount
         FROM Game g
         JOIN Generation gen ON gen.Id = g.GenerationId
         JOIN GameConsole c ON c.Id = g.GameConsoleId
